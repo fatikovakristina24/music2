@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141617">
+  <title>КОНТУР — синтезатор для лайв-сетов</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="audio.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <div><h1>КОНТУР</h1><p>Синтезатор для лайв-сетов</p></div>
+    <div class="transport">
+      <button id="play" class="primary">Играть</button>
+      <button id="stop">Остановить</button>
+      <label class="tempo"><input id="bpm" type="number" min="40" max="240" value="112" aria-label="Темп в BPM"> BPM</label>
+      <output id="position">— / 16</output>
+    </div>
+  </header>
+  <p id="status" role="status" hidden></p>
+  <section class="panel scope">
+    <div class="heading"><h2>Выходной сигнал</h2><span>БАС / ЛИД</span></div>
+    <canvas id="scope" aria-label="Осциллограф двух каналов"></canvas>
+  </section>
+  <section class="panel">
+    <div class="heading"><h2>Секвенсор</h2><div class="buttons"><button id="random">Рандом</button><button id="clear">Очистить</button></div></div>
+    <div id="sequence"></div>
+    <p class="hint">Нажми шаг, чтобы выбрать его. Повторное нажатие включает или выключает шаг.</p>
+  </section>
+  <section class="panel" id="editor">
+    <div class="heading"><h2>Редактор шага</h2><button id="step-toggle"></button></div>
+    <p id="selection"></p>
+    <div id="step-fields" class="fields step-fields"></div>
+  </section>
+  <section class="panel">
+    <h2>Лайв</h2><p>Смена паттерна в начале следующего такта</p>
+    <div class="buttons patterns"><div id="patterns" class="buttons" aria-label="Паттерны"></div><button id="copy">Копировать</button><output id="queue"></output></div>
+    <div id="live-fields" class="fields"></div>
+  </section>
+  <div id="channels"></div>
+  <section class="panel keyboard">
+    <div class="heading"><h2>Клавиатура · Лид</h2><div class="buttons"><button id="oct-down">− Октава</button><output id="octave">4</output><button id="oct-up">+ Октава</button></div></div>
+    <div id="keys"></div>
+    <p class="hint">A–K и W E T Y U · ноты &nbsp; Пробел · старт / стоп</p>
+  </section>
+  <section class="panel">
+    <h2>Мастер</h2><p>Стереовыход · лимитер</p>
+    <div id="master-fields" class="fields"></div>
+  </section>
+</main>
+</body>
+</html>
