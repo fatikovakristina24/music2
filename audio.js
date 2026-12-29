@@ -61,20 +61,20 @@ class KonturAudio {
     smooth(this.limiter.threshold, master.limit);
   }
 
-  note(index, settings, note, time, duration, bpm) {
+  note(index, settings, note, time, duration, bpm, timbre = index) {
     const ctx = this.context;
     const channel = this.channels[index];
     const start = Math.max(time, ctx.currentTime);
     const frequency = 440 * 2 ** ((note.pitch - 69) / 12);
     const attack = settings.attack / 1000;
     const decay = settings.decay / 1000;
-    const peak = (index === 0 ? 0.24 : 0.16) * note.accent / 100;
+    const peak = (timbre === 0 ? 0.24 : 0.16) * note.accent / 100;
     const sustain = peak * settings.sustain / 100;
     const envelope = ctx.createGain();
     const filter = ctx.createBiquadFilter();
     filter.type = 'lowpass';
     filter.frequency.value = Math.min(14000, settings.cutoff * ((note.cutoff ?? 2600) / 2600));
-    filter.Q.value = index === 0 ? settings.resonance / 13 : 1.2;
+    filter.Q.value = timbre === 0 ? settings.resonance / 13 : 1.2;
     const carrier = ctx.createOscillator();
     const secondary = ctx.createOscillator();
     const lfo = ctx.createOscillator();
@@ -90,7 +90,7 @@ class KonturAudio {
     pitch(carrier.frequency, 1);
     carrier.type = settings.wave;
     carrier.connect(filter);
-    if (index === 0) {
+    if (timbre === 0) {
       pitch(secondary.frequency, 0.5);
       secondary.type = 'sine';
       secondaryDepth.gain.value = 0.45;
